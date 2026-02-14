@@ -1,0 +1,140 @@
+═══════════════════════════════════════════════════════════════
+  🤖 GUIDE RAPIDE - ASSISTANT IA
+═══════════════════════════════════════════════════════════════
+
+❌ ERREUR: "Exception: Erreur de connexion: No route to host"
+
+✅ SOLUTION EN 3 ÉTAPES:
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 1: DÉMARRER LE SERVEUR IA
+═══════════════════════════════════════════════════════════════
+
+Option A - Double-cliquer sur:
+  📁 DEMARRER_SERVEUR_IA.bat
+
+Option B - Manuellement dans PowerShell:
+  1. Ouvrir PowerShell
+  2. Copier-coller cette commande:
+  
+     cd C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\projet\fastapi_server
+     python main.py
+
+✓ Vous devriez voir:
+  ┌─────────────────────────────────────────┐
+  │ Démarrage du serveur FastAPI...         │
+  │ Chargement du modèle GGUF...            │
+  │ ✓ Modèle chargé avec succès!            │
+  │ INFO: Uvicorn running on http://0.0.0.0:8000 │
+  └─────────────────────────────────────────┘
+
+⚠️ IMPORTANT: Gardez cette fenêtre OUVERTE!
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 2: VÉRIFIER LA CONNEXION
+═══════════════════════════════════════════════════════════════
+
+Dans un navigateur web, ouvrez:
+  http://192.168.1.14:8000/docs
+
+✓ Vous devriez voir la documentation de l'API
+
+═══════════════════════════════════════════════════════════════
+  ÉTAPE 3: TESTER L'APPLICATION
+═══════════════════════════════════════════════════════════════
+
+1. Lancez l'application Flutter sur votre téléphone
+2. Allez dans l'onglet "Assistant IA" 
+3. Tapez un message: "Bonjour"
+4. Appuyez sur Envoyer
+5. Attendez 10-30 secondes pour la réponse
+
+═══════════════════════════════════════════════════════════════
+  🔍 VÉRIFICATIONS SI ÇA NE MARCHE PAS
+═══════════════════════════════════════════════════════════════
+
+1. Le serveur est-il démarré?
+   → Vérifiez que la fenêtre PowerShell affiche "Uvicorn running"
+
+2. Votre téléphone est-il sur le même WiFi?
+   → Pas de données mobiles, uniquement WiFi
+
+3. L'adresse IP est-elle correcte?
+   → Dans PowerShell: ipconfig
+   → Cherchez "Adresse IPv4"
+   → Doit correspondre à celle dans l'app (192.168.1.14)
+
+4. Le pare-feu bloque-t-il le port?
+   → Dans PowerShell (Admin):
+     netsh advfirewall firewall add rule name="FastAPI_IA" dir=in action=allow protocol=TCP localport=8000
+
+═══════════════════════════════════════════════════════════════
+  📱 ORDRE DE DÉMARRAGE CORRECT
+═══════════════════════════════════════════════════════════════
+
+  1️⃣  Démarrer le serveur IA (DEMARRER_SERVEUR_IA.bat)
+       ↓
+  2️⃣  Attendre "Uvicorn running on http://0.0.0.0:8000"
+       ↓
+  3️⃣  Lancer l'application Flutter
+       ↓
+  4️⃣  Tester le chat IA
+
+═══════════════════════════════════════════════════════════════
+  ⚠️ ERREURS COURANTES
+═══════════════════════════════════════════════════════════════
+
+"python: command not found"
+  → Python n'est pas installé
+  → Télécharger depuis: https://www.python.org/downloads/
+
+"No module named 'fastapi'"
+  → Les dépendances ne sont pas installées
+  → Dans PowerShell:
+    cd C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\projet\fastapi_server
+    pip install -r requirements.txt
+
+"Port 8000 already in use"
+  → Le port est déjà utilisé
+  → Fermer l'autre instance du serveur
+  → Ou dans PowerShell (Admin):
+    netstat -ano | findstr :8000
+    taskkill /PID <PID> /F
+
+═══════════════════════════════════════════════════════════════
+  💡 ASTUCE
+═══════════════════════════════════════════════════════════════
+
+Pour éviter cette erreur à l'avenir:
+  → Toujours démarrer le serveur AVANT l'application
+  → Garder la fenêtre du serveur ouverte pendant l'utilisation
+  → Le serveur doit tourner en arrière-plan
+
+═══════════════════════════════════════════════════════════════
+  📞 TEST RAPIDE
+═══════════════════════════════════════════════════════════════
+
+Dans PowerShell, testez si le serveur répond:
+
+  curl http://192.168.1.14:8000/
+
+Si ça marche, vous verrez une réponse JSON.
+Si ça ne marche pas, le serveur n'est pas accessible.
+
+═══════════════════════════════════════════════════════════════
+  ✅ CHECKLIST
+═══════════════════════════════════════════════════════════════
+
+Avant de tester l'app, vérifiez:
+
+  [ ] Le serveur FastAPI est démarré
+  [ ] La fenêtre affiche "Uvicorn running on http://0.0.0.0:8000"
+  [ ] Le navigateur peut accéder à http://192.168.1.14:8000/docs
+  [ ] Le téléphone est sur le même WiFi que le PC
+  [ ] Le pare-feu autorise le port 8000
+
+═══════════════════════════════════════════════════════════════
+
+Si tout est coché ✅, l'application devrait fonctionner!
+
+═══════════════════════════════════════════════════════════════

@@ -1,0 +1,308 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║      🔥 GUIDE VISUEL - CONFIGURATION DU PARE-FEU            ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  🎯 POURQUOI CETTE ÉTAPE EST CRUCIALE                         │
+└───────────────────────────────────────────────────────────────┘
+
+L'erreur "No route to host" signifie que votre téléphone ne peut pas
+atteindre le serveur sur votre PC.
+
+La cause principale: LE PARE-FEU WINDOWS BLOQUE LES CONNEXIONS!
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  📋 MÉTHODE 1: INTERFACE GRAPHIQUE (LA PLUS SIMPLE)          │
+└───────────────────────────────────────────────────────────────┘
+
+ÉTAPE 1: Ouvrir le Pare-feu
+────────────────────────────
+1. Appuyez sur: Windows + R
+2. Tapez: wf.msc
+3. Appuyez sur: Entrée
+
+Vous verrez cette fenêtre:
+┌─────────────────────────────────────────────────────────────┐
+│  Pare-feu Windows avec fonctions avancées de sécurité       │
+├─────────────────────────────────────────────────────────────┤
+│  ┌─────────────────┐  ┌─────────────────────────────────┐  │
+│  │ Vue d'ensemble  │  │                                 │  │
+│  │                 │  │  État du pare-feu:              │  │
+│  │ ▶ Règles de     │  │  Profil de domaine: Activé     │  │
+│  │   trafic        │  │  Profil privé: Activé          │  │
+│  │   entrant       │◄─┤  Profil public: Activé         │  │
+│  │                 │  │                                 │  │
+│  │ ▶ Règles de     │  │                                 │  │
+│  │   trafic        │  │                                 │  │
+│  │   sortant       │  │                                 │  │
+│  └─────────────────┘  └─────────────────────────────────┘  │
+└─────────────────────────────────────────────────────────────┘
+
+CLIQUEZ SUR: "Règles de trafic entrant" (dans le panneau de gauche)
+
+
+ÉTAPE 2: Créer une Nouvelle Règle
+──────────────────────────────────
+Dans le panneau de droite, cliquez sur: "Nouvelle règle..."
+
+┌─────────────────────────────────────────────────────────────┐
+│  Assistant Nouvelle règle de trafic entrant                 │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  Type de règle                                              │
+│                                                             │
+│  Quel type de règle voulez-vous créer?                      │
+│                                                             │
+│  ◉ Programme                                                │
+│  ○ Port                          ◄── SÉLECTIONNEZ CECI     │
+│  ○ Prédéfini                                                │
+│  ○ Personnalisé                                             │
+│                                                             │
+│                                                             │
+│              [Précédent]  [Suivant >]  [Annuler]           │
+└─────────────────────────────────────────────────────────────┘
+
+SÉLECTIONNEZ: "Port"
+CLIQUEZ: "Suivant >"
+
+
+ÉTAPE 3: Configurer le Port
+────────────────────────────
+┌─────────────────────────────────────────────────────────────┐
+│  Assistant Nouvelle règle de trafic entrant                 │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  Protocole et ports                                         │
+│                                                             │
+│  Cette règle s'applique-t-elle à TCP ou UDP?                │
+│                                                             │
+│  ◉ TCP                           ◄── SÉLECTIONNEZ CECI     │
+│  ○ UDP                                                      │
+│                                                             │
+│  Cette règle s'applique-t-elle à tous les ports locaux     │
+│  ou à des ports spécifiques?                                │
+│                                                             │
+│  ○ Tous les ports locaux                                    │
+│  ◉ Ports locaux spécifiques: [8000]  ◄── TAPEZ 8000       │
+│                                                             │
+│                                                             │
+│              [< Précédent]  [Suivant >]  [Annuler]         │
+└─────────────────────────────────────────────────────────────┘
+
+SÉLECTIONNEZ: "TCP"
+SÉLECTIONNEZ: "Ports locaux spécifiques"
+TAPEZ: 8000
+CLIQUEZ: "Suivant >"
+
+
+ÉTAPE 4: Autoriser la Connexion
+────────────────────────────────
+┌─────────────────────────────────────────────────────────────┐
+│  Assistant Nouvelle règle de trafic entrant                 │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  Action                                                     │
+│                                                             │
+│  Que doit faire la règle lorsqu'une connexion correspond   │
+│  aux conditions spécifiées?                                 │
+│                                                             │
+│  ◉ Autoriser la connexion        ◄── SÉLECTIONNEZ CECI     │
+│  ○ Autoriser la connexion si elle est sécurisée            │
+│  ○ Bloquer la connexion                                     │
+│                                                             │
+│                                                             │
+│                                                             │
+│              [< Précédent]  [Suivant >]  [Annuler]         │
+└─────────────────────────────────────────────────────────────┘
+
+SÉLECTIONNEZ: "Autoriser la connexion"
+CLIQUEZ: "Suivant >"
+
+
+ÉTAPE 5: Choisir les Profils
+─────────────────────────────
+┌─────────────────────────────────────────────────────────────┐
+│  Assistant Nouvelle règle de trafic entrant                 │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  Profil                                                     │
+│                                                             │
+│  Quand cette règle doit-elle s'appliquer?                   │
+│                                                             │
+│  ☑ Domaine                       ◄── COCHEZ TOUT           │
+│    S'applique lorsqu'un ordinateur est connecté à son      │
+│    domaine d'entreprise                                     │
+│                                                             │
+│  ☑ Privé                         ◄── COCHEZ TOUT           │
+│    S'applique lorsqu'un ordinateur est connecté à un       │
+│    réseau privé                                             │
+│                                                             │
+│  ☑ Public                        ◄── COCHEZ TOUT           │
+│    S'applique lorsqu'un ordinateur est connecté à un       │
+│    réseau public                                            │
+│                                                             │
+│              [< Précédent]  [Suivant >]  [Annuler]         │
+└─────────────────────────────────────────────────────────────┘
+
+COCHEZ: Les 3 cases (Domaine, Privé, Public)
+CLIQUEZ: "Suivant >"
+
+
+ÉTAPE 6: Nommer la Règle
+─────────────────────────
+┌─────────────────────────────────────────────────────────────┐
+│  Assistant Nouvelle règle de trafic entrant                 │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│  Nom                                                        │
+│                                                             │
+│  Nom:                                                       │
+│  ┌───────────────────────────────────────────────────────┐ │
+│  │ FastAPI_AI_Server              ◄── TAPEZ CE NOM       │ │
+│  └───────────────────────────────────────────────────────┘ │
+│                                                             │
+│  Description (facultatif):                                  │
+│  ┌───────────────────────────────────────────────────────┐ │
+│  │ Serveur IA local pour application Flutter             │ │
+│  └───────────────────────────────────────────────────────┘ │
+│                                                             │
+│                                                             │
+│              [< Précédent]  [Terminer]  [Annuler]          │
+└─────────────────────────────────────────────────────────────┘
+
+NOM: FastAPI_AI_Server
+DESCRIPTION: Serveur IA local pour application Flutter
+CLIQUEZ: "Terminer"
+
+
+✅ TERMINÉ!
+───────────
+La règle est maintenant créée et active!
+
+Vous devriez la voir dans la liste des "Règles de trafic entrant":
+┌─────────────────────────────────────────────────────────────┐
+│  Règles de trafic entrant                                   │
+├──────────────────────┬──────────┬──────────┬───────────────┤
+│  Nom                 │ Groupe   │ Profil   │ Activé        │
+├──────────────────────┼──────────┼──────────┼───────────────┤
+│  ...                 │          │          │               │
+│  FastAPI_AI_Server   │          │ Tous     │ Oui      ✓    │
+│  ...                 │          │          │               │
+└─────────────────────────────────────────────────────────────┘
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  📋 MÉTHODE 2: LIGNE DE COMMANDE (PLUS RAPIDE)               │
+└───────────────────────────────────────────────────────────────┘
+
+ÉTAPE 1: Ouvrir PowerShell en Administrateur
+─────────────────────────────────────────────
+1. Appuyez sur: Windows + X
+2. Sélectionnez: "Windows PowerShell (Admin)" ou "Terminal (Admin)"
+3. Cliquez: "Oui" pour autoriser
+
+ÉTAPE 2: Exécuter la Commande
+──────────────────────────────
+Copiez-collez cette commande:
+
+New-NetFirewallRule -DisplayName "FastAPI_AI_Server" -Direction Inbound -Protocol TCP -LocalPort 8000 -Action Allow
+
+Appuyez sur: Entrée
+
+✅ Vous devriez voir un message de confirmation!
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  🧪 TESTER LA CONFIGURATION                                   │
+└───────────────────────────────────────────────────────────────┘
+
+TEST 1: Depuis le PC
+────────────────────
+Ouvrez un navigateur et allez sur:
+   http://localhost:8000/
+
+✅ Vous devriez voir: {"message": "API du modèle IA...", ...}
+
+
+TEST 2: Depuis le Téléphone
+────────────────────────────
+⚠️  IMPORTANT: Téléphone et PC sur le MÊME WiFi!
+
+Ouvrez un navigateur sur le téléphone et allez sur:
+   http://192.168.1.20:8000/
+
+✅ Vous devriez voir le MÊME message JSON!
+
+❌ Si ça ne marche pas:
+   → Vérifiez que vous êtes sur le même WiFi
+   → Vérifiez que la règle de pare-feu est bien créée
+   → Redémarrez le serveur
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  🔄 APRÈS LA CONFIGURATION                                    │
+└───────────────────────────────────────────────────────────────┘
+
+ÉTAPE 1: Redémarrer le Serveur (optionnel)
+───────────────────────────────────────────
+cd C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\projet\fastapi_server
+python main_ctransformers.py
+
+
+ÉTAPE 2: Redémarrer l'Application Flutter
+──────────────────────────────────────────
+Dans le terminal Flutter:
+   Appuyez sur: R (hot reload)
+
+Ou arrêtez et relancez:
+   Ctrl+C
+   flutter run
+
+
+ÉTAPE 3: Tester le Chat IA
+───────────────────────────
+1. Ouvrez l'application
+2. Allez dans "Assistant IA"
+3. Tapez: "Bonjour"
+4. Attendez 5-10 secondes
+5. ✅ Vous devriez recevoir une réponse!
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  ✅ CHECKLIST FINALE                                          │
+└───────────────────────────────────────────────────────────────┘
+
+[ ] Règle de pare-feu créée (FastAPI_AI_Server)
+[ ] Serveur démarré (python main_ctransformers.py)
+[ ] http://localhost:8000/ fonctionne (navigateur PC)
+[ ] http://192.168.1.20:8000/ fonctionne (navigateur téléphone)
+[ ] Téléphone et PC sur le même WiFi
+[ ] Application Flutter redémarrée
+[ ] Chat IA testé et fonctionnel
+
+
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║              🎉 LE PARE-FEU EST MAINTENANT CONFIGURÉ!        ║
+║                                                               ║
+║  Le chat IA devrait maintenant fonctionner sans erreur       ║
+║  "No route to host"!                                         ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════
+  AIDE RAPIDE
+═══════════════════════════════════════════════════════════════
+
+Ouvrir le pare-feu: Windows + R → wf.msc
+PowerShell Admin: Windows + X → PowerShell (Admin)
+Vérifier IP: ipconfig (cherchez "Wireless LAN adapter Wi-Fi")
+Tester serveur: http://localhost:8000/ (navigateur PC)
+Tester réseau: http://192.168.1.20:8000/ (navigateur téléphone)
+
+═══════════════════════════════════════════════════════════════

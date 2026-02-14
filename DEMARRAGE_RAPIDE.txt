@@ -1,0 +1,97 @@
+═══════════════════════════════════════════════════════════════
+  🚀 DÉMARRAGE RAPIDE DU SERVEUR IA
+═══════════════════════════════════════════════════════════════
+
+📋 ÉTAPE 1: INSTALLER LES DÉPENDANCES (Première fois uniquement)
+───────────────────────────────────────────────────────────────
+
+Dans PowerShell, exécutez:
+
+cd C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\projet\fastapi_server
+pip install -r requirements.txt
+
+⏳ Cela prend 5-10 minutes la première fois.
+
+═══════════════════════════════════════════════════════════════
+📋 ÉTAPE 2: DÉMARRER LE SERVEUR
+───────────────────────────────────────────────────────────────
+
+Dans PowerShell, exécutez:
+
+cd C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\projet\fastapi_server
+python main.py
+
+✅ Vous devriez voir:
+   "✅ Modèle chargé avec succès!"
+   "INFO: Uvicorn running on http://0.0.0.0:8000"
+
+⚠️  IMPORTANT: Gardez cette fenêtre PowerShell OUVERTE!
+
+═══════════════════════════════════════════════════════════════
+📋 ÉTAPE 3: TESTER LE SERVEUR
+───────────────────────────────────────────────────────────────
+
+Ouvrez un navigateur et allez sur:
+http://localhost:8000/
+
+Vous devriez voir:
+{
+  "message": "API du modèle IA opérationnelle - AceGPT-7B",
+  "status": "running",
+  "model_loaded": true
+}
+
+═══════════════════════════════════════════════════════════════
+📋 ÉTAPE 4: LANCER L'APPLICATION FLUTTER
+───────────────────────────────────────────────────────────────
+
+Dans un NOUVEAU PowerShell (gardez l'autre ouvert!):
+
+cd C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\flutter_sqlite_crud-master
+flutter run
+
+═══════════════════════════════════════════════════════════════
+📋 ÉTAPE 5: TESTER LE CHAT IA
+───────────────────────────────────────────────────────────────
+
+1. Ouvrez l'application sur votre téléphone
+2. Allez dans "Assistant IA"
+3. Tapez: "Bonjour"
+4. Attendez 5-10 secondes
+5. Vous devriez recevoir une réponse!
+
+═══════════════════════════════════════════════════════════════
+🔧 COMMANDES RÉSUMÉES
+───────────────────────────────────────────────────────────────
+
+INSTALLATION (Une seule fois):
+  cd C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\projet\fastapi_server
+  pip install -r requirements.txt
+
+DÉMARRAGE DU SERVEUR (À chaque fois):
+  cd C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\projet\fastapi_server
+  python main.py
+
+LANCER L'APP:
+  cd C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\flutter_sqlite_crud-master
+  flutter run
+
+═══════════════════════════════════════════════════════════════
+⚠️  IMPORTANT
+───────────────────────────────────────────────────────────────
+
+• Le serveur doit TOUJOURS être démarré AVANT l'application
+• Gardez la fenêtre PowerShell du serveur OUVERTE
+• Le chargement du modèle prend 10-30 secondes
+• Votre téléphone doit être sur le MÊME WiFi que votre PC
+
+═══════════════════════════════════════════════════════════════
+🐛 SI ÇA NE MARCHE PAS
+───────────────────────────────────────────────────────────────
+
+1. Vérifiez que le serveur affiche "Modèle chargé avec succès!"
+2. Vérifiez votre IP avec: ipconfig
+3. Vérifiez que l'IP dans l'app correspond (lib/services/ai_service.dart)
+4. Vérifiez que le téléphone est sur le même WiFi
+
+═══════════════════════════════════════════════════════════════

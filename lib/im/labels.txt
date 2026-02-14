@@ -1,0 +1,3 @@
+0 arbre de raisin_bon etat
+1 arbre de raisin_Besoin d’eau 
+2 arbre de raisin_Besoin de soleil

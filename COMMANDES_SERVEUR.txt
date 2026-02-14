@@ -1,0 +1,112 @@
+╔═══════════════════════════════════════════════════════════════╗
+║                                                               ║
+║         🤖 COMMANDES POUR DÉMARRER LE SERVEUR IA             ║
+║                                                               ║
+╚═══════════════════════════════════════════════════════════════╝
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  PREMIÈRE FOIS - INSTALLATION DES DÉPENDANCES                 │
+└───────────────────────────────────────────────────────────────┘
+
+Ouvrez PowerShell et copiez-collez ces commandes:
+
+cd C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\projet\fastapi_server
+pip install -r requirements.txt
+
+⏳ Attendez 5-10 minutes que l'installation se termine.
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  DÉMARRAGE DU SERVEUR (À CHAQUE FOIS)                         │
+└───────────────────────────────────────────────────────────────┘
+
+Ouvrez PowerShell et copiez-collez ces commandes:
+
+cd C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\projet\fastapi_server
+python main.py
+
+
+✅ SUCCÈS SI VOUS VOYEZ:
+┌─────────────────────────────────────────────────────────────┐
+│ ✅ Modèle chargé avec succès!                               │
+│ ============================================================ │
+│ 📡 Serveur prêt à recevoir des requêtes                     │
+│ ============================================================ │
+│ INFO: Uvicorn running on http://0.0.0.0:8000                │
+└─────────────────────────────────────────────────────────────┘
+
+⚠️  GARDEZ CETTE FENÊTRE OUVERTE!
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  ALTERNATIVE - UTILISER LE SCRIPT BATCH                       │
+└───────────────────────────────────────────────────────────────┘
+
+Double-cliquez simplement sur:
+
+📁 DEMARRER_SERVEUR_IA.bat
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  ORDRE DE DÉMARRAGE                                           │
+└───────────────────────────────────────────────────────────────┘
+
+1️⃣  Démarrer le serveur IA (python main.py)
+     ↓
+2️⃣  Attendre "Modèle chargé avec succès!"
+     ↓
+3️⃣  Lancer l'application Flutter (flutter run)
+     ↓
+4️⃣  Tester le chat IA dans l'application
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  VÉRIFIER QUE ÇA MARCHE                                       │
+└───────────────────────────────────────────────────────────────┘
+
+Ouvrez un navigateur et allez sur:
+
+http://localhost:8000/
+
+Vous devriez voir un message JSON avec "model_loaded": true
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  ARRÊTER LE SERVEUR                                           │
+└───────────────────────────────────────────────────────────────┘
+
+Dans la fenêtre PowerShell du serveur:
+
+Appuyez sur: Ctrl + C
+
+
+┌───────────────────────────────────────────────────────────────┐
+│  EN CAS DE PROBLÈME                                           │
+└───────────────────────────────────────────────────────────────┘
+
+❌ "No module named 'llama_cpp'"
+   → Installez les dépendances: pip install -r requirements.txt
+
+❌ "Cannot find model file"
+   → Vérifiez que le modèle existe dans:
+     C:\Users\karim\OneDrive\Desktop\dev_mobile_flutter\projet\models\abdullah\AceGPT-7B-chat-GGUF\
+
+❌ "Port 8000 already in use"
+   → Un serveur est déjà en cours
+   → Fermez l'autre fenêtre PowerShell
+
+❌ "Erreur de connexion" dans l'app
+   → Le serveur n'est pas démarré
+   → Démarrez le serveur d'abord!
+
+
+╔═══════════════════════════════════════════════════════════════╗
+║                    RÉSUMÉ ULTRA-RAPIDE                        ║
+╚═══════════════════════════════════════════════════════════════╝
+
+PowerShell → cd C:\...\fastapi_server → python main.py
+
+Attendez "Modèle chargé avec succès!" → Lancez l'app Flutter
+
+C'est tout! 🎉
